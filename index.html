@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Homes | Rousseau Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ff7745',
+                        brandDark: '#1e1b4b', 
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(30,27,75,0.6) 0%, rgba(30,27,75,0.2) 50%, rgba(30,27,75,0.8) 100%);
+        }
+
+        /* Logo Styles */
+        .logo-box {
+            background-color: #ff7745;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            font-size: 42px;
+            font-weight: normal;
+            line-height: 1;
+            padding-top: 8px; 
+        }
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-left: 12px;
+        }
+        .logo-text-main {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: 0.05em;
+        }
+        .logo-text-sub {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-weight: 300;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        /* Typographic Outline */
+        .text-outline-dark {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(30, 27, 75, 0.4);
+            transition: color 0.5s ease, -webkit-text-stroke 0.5s ease;
+        }
+        .hover-fill:hover .text-outline-dark {
+            color: #1e1b4b;
+            -webkit-text-stroke: 0px;
+        }
+
+        /* Gallery Image Hover */
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-img {
+            transition: transform 1s cubic-bezier(0.2, 1, 0.3, 1), filter 1s ease;
+            filter: grayscale(100%);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+        .gallery-overlay {
+            background: linear-gradient(to top, rgba(30,27,75,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Minimal Input Fields */
+        .minimal-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(30, 27, 75, 0.2);
+            padding: 1rem 0;
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #1e1b4b;
+            font-weight: 300;
+            transition: border-color 0.3s ease;
+            border-radius: 0;
+        }
+        .minimal-input:focus {
+            outline: none;
+            border-bottom-color: #ff7745;
+        }
+        .minimal-input::placeholder {
+            color: rgba(30, 27, 75, 0.4);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            font-weight: bold;
+        }
+
+        /* Reveal Animations */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease-out forwards;
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="text-brandDark antialiased selection:bg-brand selection:text-white">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-8 px-6 md:px-12 flex justify-between items-center transition-all duration-300 bg-transparent text-white" id="main-header">
+        <a href="index.html" class="flex items-center group">
+            <div class="logo-box transition-transform duration-500 group-hover:scale-105">r</div>
+            <div class="logo-text-container">
+                <div class="logo-text-main">ROUSSEAU</div>
+                <div class="logo-text-sub">CONSTRUCTION</div>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex space-x-10 font-sans text-sm tracking-[0.2em] font-light uppercase">
+            <a href="index.html#work" class="hover:text-brand transition-colors duration-300">Work</a>
+            <a href="index.html#services" class="hover:text-brand transition-colors duration-300">Services</a>
+            <a href="index.html#company" class="hover:text-brand transition-colors duration-300">Company</a>
+            <a href="index.html#portfolio" class="hover:text-brand transition-colors duration-300">Portfolio</a>
+        </nav>
+
+        <button class="md:hidden focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Custom Homes Hero -->
+    <section class="relative h-[70vh] w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Using 3.jpg as requested for all images -->
+            <img src="3.jpg" alt="Luxury Custom Home" class="w-full h-full object-cover object-center transform scale-105" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2850&q=80'" />
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
+            <span class="text-brand font-sans tracking-[0.3em] text-xs uppercase mb-6 block reveal-text">Division 01</span>
+            <h1 class="text-white font-sans font-bold text-5xl md:text-7xl lg:text-8xl leading-tight mb-8 reveal-text delay-1 uppercase tracking-tighter">
+                Custom Homes
+            </h1>
+            <p class="text-gray-200 font-sans font-light max-w-2xl mx-auto text-sm md:text-base tracking-wide reveal-text delay-2">
+                Bespoke architectural solutions tailored for individuals seeking uncompromising luxury, absolute privacy, and flawless execution from foundation to finishing touches.
+            </p>
+        </div>
+    </section>
+
+    <!-- Philosophy / Intro Section -->
+    <section class="py-32 px-6 md:px-12 bg-white flex flex-col md:flex-row gap-16 justify-center items-center hover-fill group">
+        <div class="max-w-xl text-center md:text-left">
+            <h2 class="text-4xl md:text-6xl font-sans font-light uppercase tracking-tighter text-outline-dark mb-8">
+                The Anatomy of <br/> Your Vision
+            </h2>
+            <p class="font-sans font-light text-brandDark/70 leading-relaxed mb-6">
+                Building a custom home in Coral Gables requires more than just premium materials; it requires a profound understanding of space, light, and individual lifestyle. We do not mass-produce. Every residence is an exclusive commission.
+            </p>
+            <p class="font-sans font-light text-brandDark/70 leading-relaxed">
+                From the initial architectural consultation to the final interior staging, Rousseau Construction acts as your single point of accountability, ensuring every structural nuance aligns perfectly with the overarching design narrative.
+            </p>
+        </div>
+    </section>
+
+    <!-- Project Gallery Section -->
+    <section class="py-20 bg-[#fafafa] border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 mb-16 flex flex-col md:flex-row justify-between items-end">
+            <div>
+                <span class="text-brand font-sans font-bold text-[10px] tracking-[0.3em] uppercase block mb-4">Archive</span>
+                <h3 class="font-sans font-bold text-3xl md:text-4xl text-brandDark">Selected Works</h3>
+            </div>
+            <p class="font-sans font-light text-sm text-brandDark/60 max-w-xs mt-6 md:mt-0">
+                A curation of recent custom home commissions across South Florida.
+            </p>
+        </div>
+
+        <div class="w-full px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1600px] mx-auto">
+            <!-- Gallery Item 1 -->
+            <div class="gallery-item aspect-square bg-gray-100">
+                <img src="3.jpg" alt="Project 1" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1613490908592-fd5e23f990a4?ixlib=rb-4.0.3'" />
+                <div class="gallery-overlay absolute inset-0 flex flex-col justify-end p-8">
+                    <span class="text-brand font-sans font-bold text-[10px] tracking-widest uppercase mb-1">Coral Gables</span>
+                    <h4 class="text-white font-sans font-bold text-xl uppercase tracking-wider">The Palmer Residence</h4>
+                </div>
+            </div>
+            
+            <!-- Gallery Item 2 -->
+            <div class="gallery-item aspect-square bg-gray-100">
+                <img src="3.jpg" alt="Project 2" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3'" />
+                <div class="gallery-overlay absolute inset-0 flex flex-col justify-end p-8">
+                    <span class="text-brand font-sans font-bold text-[10px] tracking-widest uppercase mb-1">Miami Beach</span>
+                    <h4 class="text-white font-sans font-bold text-xl uppercase tracking-wider">Villa Blanca</h4>
+                </div>
+            </div>
+
+            <!-- Gallery Item 3 -->
+            <div class="gallery-item aspect-square bg-gray-100">
+                <img src="3.jpg" alt="Project 3" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3'" />
+                <div class="gallery-overlay absolute inset-0 flex flex-col justify-end p-8">
+                    <span class="text-brand font-sans font-bold text-[10px] tracking-widest uppercase mb-1">Pinecrest</span>
+                    <h4 class="text-white font-sans font-bold text-xl uppercase tracking-wider">Modernist Estate</h4>
+                </div>
+            </div>
+
+            <!-- Gallery Item 4 -->
+            <div class="gallery-item aspect-square bg-gray-100 lg:col-span-2">
+                <img src="3.jpg" alt="Project 4" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1613490908592-fd5e23f990a4?ixlib=rb-4.0.3'" />
+                <div class="gallery-overlay absolute inset-0 flex flex-col justify-end p-8">
+                    <span class="text-brand font-sans font-bold text-[10px] tracking-widest uppercase mb-1">Coconut Grove</span>
+                    <h4 class="text-white font-sans font-bold text-xl uppercase tracking-wider">The Canopy House</h4>
+                </div>
+            </div>
+
+            <!-- Gallery Item 5 -->
+            <div class="gallery-item aspect-square bg-gray-100">
+                <img src="3.jpg" alt="Project 5" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3'" />
+                <div class="gallery-overlay absolute inset-0 flex flex-col justify-end p-8">
+                    <span class="text-brand font-sans font-bold text-[10px] tracking-widest uppercase mb-1">Coral Gables</span>
+                    <h4 class="text-white font-sans font-bold text-xl uppercase tracking-wider">Waterfront Pavilion</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Inquiry Form Section -->
+    <section class="py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 hover-fill group">
+                <span class="text-brand font-sans font-bold text-[10px] tracking-[0.3em] uppercase block mb-4">Inquiries</span>
+                <h2 class="text-4xl md:text-6xl font-sans font-light uppercase tracking-tighter text-outline-dark mb-4">
+                    Begin Your Build
+                </h2>
+                <p class="font-sans font-light text-brandDark/60 max-w-lg mx-auto text-sm">
+                    Schedule a private consultation with our architectural and construction team to discuss your upcoming custom home project.
+                </p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Inquiry submitted successfully. Our team will contact you shortly.');" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <input type="text" id="firstName" placeholder="First Name" required class="minimal-input" />
+                    </div>
+                    <div>
+                        <input type="text" id="lastName" placeholder="Last Name" required class="minimal-input" />
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <input type="email" id="email" placeholder="Email Address" required class="minimal-input" />
+                    </div>
+                    <div>
+                        <input type="tel" id="phone" placeholder="Phone Number" class="minimal-input" />
+                    </div>
+                </div>
+
+                <div>
+                    <input type="text" id="location" placeholder="Proposed Build Location (City/Neighborhood)" class="minimal-input" />
+                </div>
+
+                <div>
+                    <textarea id="details" rows="4" placeholder="Briefly describe your vision or requirements..." class="minimal-input resize-none"></textarea>
+                </div>
+
+                <div class="pt-8 text-center md:text-left">
+                    <button type="submit" class="border border-brandDark text-brandDark hover:bg-brandDark hover:text-white transition-all duration-500 font-sans font-bold tracking-[0.2em] uppercase text-xs px-12 py-4">
+                        Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brandDark text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                 <a href="index.html" class="flex items-center mb-6">
+                    <div class="logo-box bg-brand text-white">r</div>
+                    <div class="logo-text-container text-white">
+                        <div class="logo-text-main">ROUSSEAU</div>
+                        <div class="logo-text-sub">CONSTRUCTION</div>
+                    </div>
+                </a>
+                <p class="font-sans font-light text-gray-400 text-sm max-w-sm">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
+                </p>
+            </div>
+            
+            <div>
+                <h5 class="font-sans font-bold text-lg mb-6 text-brand">Connect</h5>
+                <ul class="space-y-4 font-sans font-light text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-brand transition-colors">Instagram</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">Facebook</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h5 class="font-sans font-bold text-lg mb-6 text-brand">Contact</h5>
+                <ul class="space-y-4 font-sans font-light text-sm text-gray-300">
+                    <li>Coral Gables, FL</li>
+                    <li>info@rousseauconstruction.com</li>
+                    <li>+1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-20 pt-8 border-t border-gray-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs font-sans font-light text-gray-500 tracking-wider">
+            <p>&copy; 2026 Rousseau Construction. All rights reserved.</p>
+            <div class="space-x-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Header Scroll Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('main-header');
+            const logoText = document.querySelectorAll('.logo-text-main, .logo-text-sub');
+            const navLinks = document.querySelectorAll('nav a');
+            const mobileBtn = document.querySelector('button.md\\:hidden');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-white', 'shadow-md', 'py-4');
+                    header.classList.remove('py-8', 'bg-transparent', 'text-white');
+                    header.classList.add('text-brandDark');
+                } else {
+                    header.classList.remove('bg-white', 'shadow-md', 'py-4', 'text-brandDark');
+                    header.classList.add('py-8', 'bg-transparent', 'text-white');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
